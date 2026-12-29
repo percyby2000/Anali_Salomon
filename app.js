@@ -352,7 +352,7 @@
       }
       if (RSVP_WHATSAPP) {
         var txt = attendance === 'si'
-          ? 'Hola Salomón y Anali, soy ' + name + '  Quiero confirmar mi asistencia a su boda. �� Será un gusto acompañarlos en este día tan especial y compartir junto a ustedes un momento tan bonito. �'
+          ? 'Hola Salomón y Anali, soy ' + name + '  Quiero confirmar mi asistencia a su boda.Será un gusto acompañarlos en este día tan especial.'
           : 'Hola Salomón y Anali, soy ' + name + '. Lamentablemente no podré asistir a su boda.';
         window.open('https://wa.me/' + RSVP_WHATSAPP + '?text=' + encodeURIComponent(txt), '_blank', 'noopener,noreferrer');
       }
