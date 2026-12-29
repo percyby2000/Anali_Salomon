@@ -7,7 +7,7 @@
 
   var STAGE_W = 1366;
   var COVER_H = 2452;
-  var PAGE_H = 28027 + 3141; // 31168
+  var PAGE_H = 28647 + 3141; // 31788
   var DESKTOP_MAX_W = 860;   // En PC se centra elegante sin verse gigante
   var RSVP_WHATSAPP = '51927267937';
 
@@ -58,25 +58,63 @@
       return;
     }
     window.scrollTo(0, 0);
-    setTimeout(function () { if (cover) cover.classList.add('closing'); }, 1000);
+    setTimeout(function () { if (cover) cover.classList.add('closing'); }, 120);
     setTimeout(function () {
       if (cover) {
         cover.style.display = 'none';
         if (cover.parentNode) cover.parentNode.removeChild(cover);
       }
-    }, 2300);
+    }, 850);
+  }
+
+  function burstPetals() {
+    if (!openSeal || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+
+    var bounds = openSeal.getBoundingClientRect();
+    var burst = document.createElement('div');
+    var colors = [
+      'linear-gradient(135deg,#f4c9b7,#d97862)',
+      'linear-gradient(135deg,#d97862,#994625)',
+      'linear-gradient(135deg,#efb29b,#b96548)',
+      'linear-gradient(135deg,#f4d9c8,#d98b70)'
+    ];
+    var count = 28;
+
+    burst.className = 'petal-burst';
+    burst.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < count; i++) {
+      var angle = (Math.PI * 2 * i / count) + (Math.random() - 0.5) * 0.2;
+      var distance = bounds.width * (1.2 + Math.random() * 1.2);
+      var petal = document.createElement('span');
+      var size = 10 + Math.random() * 8;
+
+      petal.className = 'burst-petal';
+      petal.style.left = (bounds.left + bounds.width / 2) + 'px';
+      petal.style.top = (bounds.top + bounds.height / 2) + 'px';
+      petal.style.background = colors[i % colors.length];
+      petal.style.setProperty('--petal-width', size + 'px');
+      petal.style.setProperty('--petal-height', (size * (1.4 + Math.random() * 0.4)) + 'px');
+      petal.style.setProperty('--dx', (Math.cos(angle) * distance) + 'px');
+      petal.style.setProperty('--dy', (Math.sin(angle) * distance - bounds.height * 0.2) + 'px');
+      petal.style.setProperty('--rotation', (Math.random() * 540 - 270) + 'deg');
+      petal.style.setProperty('--end-rotation', (Math.random() * 900 - 450) + 'deg');
+      petal.style.setProperty('--duration', (950 + Math.random() * 300) + 'ms');
+      petal.style.setProperty('--delay', (Math.random() * 100) + 'ms');
+      burst.appendChild(petal);
+    }
+    document.body.appendChild(burst);
+    setTimeout(function () {
+      if (burst.parentNode) burst.parentNode.removeChild(burst);
+    }, 1500);
   }
 
   function openInvitation() {
     if (opened) return;
     opened = true;
+    burstPetals();
     if (coverStage) coverStage.classList.add('opening');
     if (openSeal) openSeal.setAttribute('aria-disabled', 'true');
-    if (audio && audio.paused) {
-      var p = audio.play();
-      if (p && p.catch) p.catch(function () { syncPlaying(); });
-    }
-    setTimeout(function () { revealInvitation(false); }, 1050);
+    setTimeout(function () { revealInvitation(false); }, 620);
   }
 
   if (openSeal) openSeal.addEventListener('click', openInvitation);
@@ -124,17 +162,20 @@
   var prevBtn = document.getElementById('prevBtn');
   var nextBtn = document.getElementById('nextBtn');
   var playBtns = document.querySelectorAll('.js-play');
+  var userInteractedWithPlayer = false;
+  var scrollAutoplayAttempted = false;
 
-  var TRACK_X0 = 1.5;
-  var TRACK_X1 = 619;
   var DOT_R = 10.75;
+  var TRACK_X0 = DOT_R;
+  var TRACK_X1 = 620.5 - DOT_R;
 
   function setDot(p) {
     if (!dot) return;
     p = Math.max(0, Math.min(1, p || 0));
     dot.style.left = (TRACK_X0 + p * (TRACK_X1 - TRACK_X0) - DOT_R) + 'px';
   }
-  setDot(170 / 1000);
+  setDot(0);
+  if (seek) seek.value = 0;
 
   function syncPlaying() {
     var playing = audio && !audio.paused && !audio.ended;
@@ -145,11 +186,21 @@
     }
   }
 
+  function playAudio() {
+    if (!audio) return;
+    var playPromise = audio.play();
+    if (playPromise && playPromise.catch) {
+      playPromise.catch(function () {
+        syncPlaying();
+        showToast('No inició la canción; toca el corazón para reintentar.');
+      });
+    }
+  }
+
   function togglePlay() {
     if (!audio) return;
     if (audio.paused) {
-      var p = audio.play();
-      if (p && p.catch) p.catch(function () { syncPlaying(); });
+      playAudio();
     } else {
       audio.pause();
     }
@@ -158,6 +209,7 @@
   for (var i = 0; i < playBtns.length; i++) {
     playBtns[i].addEventListener('click', function (e) {
       e.preventDefault();
+      userInteractedWithPlayer = true;
       togglePlay();
     });
   }
@@ -183,15 +235,33 @@
 
   if (seek) {
     seek.addEventListener('input', function () {
-      if (!audio || !audio.duration || !isFinite(audio.duration)) return;
+      if (!audio) return;
+      userInteractedWithPlayer = true;
+      if (!audio.duration || !isFinite(audio.duration)) {
+        if (audio.paused) playAudio();
+        return;
+      }
       var p = (+seek.value) / 1000;
       setDot(p);
       audio.currentTime = p * audio.duration;
+      if (audio.paused) playAudio();
     });
   }
 
+  var previousScrollY = window.pageYOffset || docEl.scrollTop || 0;
+  window.addEventListener('scroll', function () {
+    var currentScrollY = window.pageYOffset || docEl.scrollTop || 0;
+    var scrollingDown = currentScrollY > previousScrollY;
+    previousScrollY = currentScrollY;
+    if (!scrollingDown || !player || !audio || userInteractedWithPlayer || scrollAutoplayAttempted) return;
+    if (player.getBoundingClientRect().bottom > 0) return;
+    scrollAutoplayAttempted = true;
+    playAudio();
+  }, { passive: true });
+
   function restartSong() {
     if (!audio) return;
+    userInteractedWithPlayer = true;
     audio.currentTime = 0;
     setDot(0);
     if (seek) seek.value = 0;

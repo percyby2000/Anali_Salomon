@@ -81,16 +81,18 @@
           style="left:169.1px;top:1200.2px;width:1054.8px;height:781.3px" alt="">
 
         <!-- tarjeta -->
-        <div class="el cv-card-el"
-          style="left:878px;top:1866px;width:368px;height:262px;border-radius:10px;background:linear-gradient(155deg,#a9573a,#843b20);border:3px solid rgba(255,238,214,.65);box-shadow:0 16px 32px rgba(45,18,6,.35)"></div>
-        <img class="im cv-card-el" src="assets/img/cover-card-frame.png"
-          style="left:896px;top:1884px;width:332px;height:226px;opacity:.92" alt="">
-        <div class="t c f-caps cv-card-el cv-card-t"
-          style="left:902px;top:1918px;width:320px;height:96px;font-size:34px;line-height:48px;letter-spacing:-.5px;color:#fff">
-          <span>“Nuestra Boda<br>Religiosa”</span></div>
-        <div class="t c f-caps cv-card-el cv-card-t"
-          style="left:918px;top:2030px;width:288px;height:56px;font-size:46px;line-height:64px;letter-spacing:1px;color:#fff">
-          <span>06 . 02 . 27</span></div>
+        <div class="cv-card">
+          <div class="el"
+            style="left:878px;top:1866px;width:368px;height:262px;border-radius:10px;background:linear-gradient(155deg,#a9573a,#843b20);border:3px solid rgba(255,238,214,.65);box-shadow:0 16px 32px rgba(45,18,6,.35)"></div>
+          <img class="im" src="assets/img/cover-card-frame.png"
+            style="left:896px;top:1884px;width:332px;height:226px;opacity:.92" alt="">
+          <div class="t c f-caps"
+            style="left:902px;top:1918px;width:320px;height:96px;font-size:34px;line-height:48px;letter-spacing:-.5px;color:#fff">
+            <span>“Nuestra Boda<br>Religiosa”</span></div>
+          <div class="t c f-caps"
+            style="left:918px;top:2030px;width:288px;height:56px;font-size:46px;line-height:64px;letter-spacing:1px;color:#fff">
+            <span>06 . 02 . 27</span></div>
+        </div>
 
         <!-- sello de cera (abre la invitación) -->
         <button class="seal" id="openSeal" type="button" aria-label="Presiona el sello para abrir la invitación">
@@ -166,7 +168,7 @@
               </svg>
             </button>
             <span class="player-dot" id="playerDot" aria-hidden="true"></span>
-            <input class="player-seek" id="playerSeek" type="range" min="0" max="1000" value="170" step="1"
+            <input class="player-seek" id="playerSeek" type="range" min="0" max="1000" value="0" step="1"
               aria-label="Avanzar en la canción">
           </div>
 
@@ -353,10 +355,10 @@
               alt="Salomón y Anali a orillas del lago">
           </div>
           <div class="s3-photo rvs"
-            style="position:absolute;left:250.5px;top:2295.5px;width:897.3px;height:1346px;overflow:hidden;background:#e8e0d6">
+            style="position:absolute;left:250.5px;top:2295.5px;width:897.3px;height:1346px;overflow:hidden;background:#e8e0d6;z-index:1">
             <img class="im" src="assets/img/couple/desierto-caminata.jpg"
               style="left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%"
-              alt="Caminando por el desierto">
+              alt="Salomón y Anali a orillas del lago">
           </div>
           <div class="s3-photo rvs"
             style="position:absolute;left:-2.6px;top:3427.3px;width:1366px;height:952.7px;overflow:hidden;background:#e8e0d6">
@@ -438,7 +440,7 @@
            ============================================================ -->
         <section class="sec s6" id="itinerario" style="top:15627px;height:4580px">
           <div class="s6-bg" style="left:0;top:-147.4px;width:1366px;height:2048.4px">
-            <img src="assets/img/couple/lago.jpg" alt="">
+            <img src="assets/img/couple/desierto-caminata.jpg" alt="">
           </div>
 
           <img class="im rvx" src="assets/img/floral-cluster.png"
@@ -577,7 +579,7 @@
           <div class="t c f-name rv"
             style="--d:.1s;left:320px;top:1252px;width:726px;height:126px;font-size:96px;line-height:132px;color:#000">
             <span>Elegante y Formal</span></div>
-          <img class="im rv float-slow" src="assets/img/dresscode-couple.png"
+          <img class="im rv float-slow" src="assets/img/pareja.png"
             style="left:590px;top:1422.9px;width:185.9px;height:320.3px" alt="">
 
           <div class="t c f-caps rv"
@@ -593,15 +595,15 @@
         </section>
 
         <!-- ============================================================
-           S8 · INDICACIONES / CONFIRMACIÓN / MESA DE REGALOS
+           S8 · INDICACIONES / CONFIRMACIÓN / REGALOS / FOTOS
            ============================================================ -->
-        <section class="sec s8" id="confirmar" style="top:24547px;height:3480px">
+        <section class="sec s8" id="confirmar" style="top:24547px;height:4100px">
           <div class="t c f-head rv"
             style="left:360px;top:140px;width:646px;height:111.3px;font-size:93.3px;line-height:130px;color:var(--taupe)">
             <span>Solo para adultos</span></div>
           <div class="t c f-caps rv"
-            style="left:165px;top:280px;width:1036px;height:310px;font-size:44px;line-height:60px;letter-spacing:2px;color:#000">
-            <span>AGRADECEMOS SU PUNTUALIDAD.<br>LA INVITACIÓN ES PERSONAL E<br>INTRANSFERIBLE.<br>CELEBRACIÓN PENSADA PARA ADULTOS,<br>AGRADECEMOS SU COMPRENSIÓN.</span></div>
+            style="left:165px;top:280px;width:1036px;height:370px;font-size:42px;line-height:52px;letter-spacing:2px;color:#000">
+            <span>AGRADECEMOS SU PUNTUALIDAD.<br>LA INVITACIÓN ES PERSONAL E<br>INTRANSFERIBLE.<br>SABEMOS QUE LOS NIÑOS SON<br>IMPORTANTES, PERO CREEMOS QUE<br>MAMÁ Y PAPÁ TAMBIÉN NECESITAN<br>UN DÍA LIBRE.</span></div>
 
           <img class="im rv" src="assets/img/heart-flourish-taupe.png"
             style="left:503.4px;top:675px;width:362.9px;height:78.2px" alt="">
@@ -655,12 +657,33 @@
             </div>
             <div class="gift-sub f-caps" style="margin-top:10px">Salomón David Rodríguez Fernández</div>
           </div>
+
+          <div class="t c f-head rv"
+            style="left:283px;top:3285px;width:800px;height:110px;font-size:82px;line-height:110px;color:var(--taupe)">
+            <span>Comparte tus fotos</span></div>
+          <div class="t c f-caps rv"
+            style="left:173px;top:3405px;width:1020px;height:105px;font-size:38px;line-height:52px;letter-spacing:1px;color:#000">
+            <span>Escanea el QR o pulsa el botón para subir<br>tus fotos del evento.</span></div>
+          <a class="el rv"
+            href="https://drive.google.com/drive/folders/17OQ0pEQq2LsV5UryNLcNPrV3hgzGIU77"
+            target="_blank" rel="noopener noreferrer" aria-label="Abrir carpeta de Drive para subir fotos"
+            style="left:523px;top:3535px;width:320px;height:320px;display:block;padding:8px;border:4px solid var(--gold);border-radius:22px;background:#fff;box-shadow:0 12px 28px rgba(79,58,42,.16)">
+            <img src="assets/img/qr.png" alt="Código QR para subir fotos del evento"
+              style="display:block;width:100%;height:100%">
+          </a>
+          <a class="pill pill-lg f-caps tt-up rv"
+            href="https://drive.google.com/drive/folders/17OQ0pEQq2LsV5UryNLcNPrV3hgzGIU77"
+            target="_blank" rel="noopener noreferrer"
+            aria-label="Abrir carpeta de Drive para subir fotos"
+            style="left:457.3px;top:3880px;width:451.4px;height:94.7px;font-size:40px;line-height:58px">
+            <span>subir fotos</span>
+          </a>
         </section>
 
         <!-- ============================================================
            S9 · CIERRE + PIE
            ============================================================ -->
-        <section class="sec s9" id="cierre" style="top:28027px;height:3141px">
+        <section class="sec s9" id="cierre" style="top:28647px;height:3141px">
           <img class="im rv" src="assets/img/heart-flourish-olive.png"
             style="left:510.6px;top:126.6px;width:362.9px;height:78.2px" alt="">
           <img class="im rvx" src="assets/img/lily-left.png" style="left:-117.1px;top:44px;width:336.8px;height:321.6px"
