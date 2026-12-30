@@ -7,7 +7,7 @@
 
   var STAGE_W = 1366;
   var COVER_H = 2452;
-  var PAGE_H = 28647 + 3141; // 31788
+  var PAGE_H = 30153 + 3141; // 33294
   var DESKTOP_MAX_W = 860;   // En PC se centra elegante sin verse gigante
   var RSVP_WHATSAPP = '51927267937';
 
